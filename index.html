@@ -71,7 +71,7 @@ footer{background:#000;color:white;text-align:center;padding:25px}
 <p>Entre com seu e-mail e senha de administrador.</p>
 <input id="email" type="email" placeholder="E-mail">
 <input id="senha" type="password" placeholder="Senha">
-<button onclick="alert('BOTÃO FUNCIONANDO!')">ENTRAR</button>
+<button onclick="entrar()">ENTRAR</button>
 <p id="mensagem"></p>
 </div>
 
@@ -192,6 +192,7 @@ function finalizarCompra(){
 }
 
 async function entrar(){
+ alert("Função de login iniciada!");
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("senha").value;
  const mensagem=document.getElementById("mensagem");
