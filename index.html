@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CARIOCAX FIT | Moda Esportiva</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#111}
+header{background:#000;color:white;padding:22px 16px;text-align:center}
+.logo{font-size:30px;font-weight:900;letter-spacing:2px}
+header p{font-size:11px;letter-spacing:2px;margin:7px 0 0}
+nav{background:#171717;padding:13px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 12px;font-size:13px}
+.hero{background:#111;color:white;text-align:center;padding:65px 20px}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero p{color:#ccc}
+.btn{background:#000;color:white;border:0;padding:13px 20px;cursor:pointer;font-weight:bold}
+.hero .btn{background:white;color:black;margin-top:15px}
+section{padding:35px 16px;max-width:1100px;margin:auto}
+h2{text-align:center;margin-bottom:25px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.product{background:white;padding:12px;border:1px solid #ddd}
+.product img{width:100%;height:220px;object-fit:cover;background:#eee}
+.product h3{margin:12px 0 6px}
+.price{font-weight:bold;font-size:19px;margin:8px 0 12px}
+.product button{width:100%}
+.cart{background:white;padding:20px;margin-top:25px}
+.cart-item{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #ddd}
+.admin{background:#e9e9e9;padding:20px;margin-top:30px}
+input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #bbb}
+footer{background:#000;color:white;text-align:center;padding:25px;font-size:13px}
+.small{font-size:12px;color:#666}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CARIOCAX FIT</div>
+  <p>ROUPAS E ACESSÓRIOS ESPORTIVOS</p>
+</header>
+
+<nav>
+  <a href="#inicio">Início</a>
+  <a href="#produtos">Produtos</a>
+  <a href="#carrinho">Carrinho</a>
+  <a href="#admin">Administrador</a>
+</nav>
+
+<div class="hero" id="inicio">
+  <h1>VISTA SUA MELHOR VERSÃO</h1>
+  <p>Estilo, conforto e atitude em cada treino.</p>
+  <a href="#produtos"><button class="btn">VER PRODUTOS</button></a>
+</div>
+
+<section id="produtos">
+  <h2>NOSSOS PRODUTOS</h2>
+  <div class="products" id="listaProdutos"></div>
+
+  <div class="cart" id="carrinho">
+    <h2>MEU CARRINHO</h2>
+    <div id="itensCarrinho">Seu carrinho está vazio.</div>
+    <h3 id="total">Total: R$ 0,00</h3>
+    <button class="btn" onclick="finalizarCompra()">FINALIZAR PEDIDO PELO WHATSAPP</button>
+  </div>
+</section>
+
+<section id="admin">
+  <div class="admin">
+    <h2>ÁREA ADMINISTRATIVA</h2>
+    <p>Cadastre novos produtos para a vitrine desta demonstração.</p>
+    <input id="nome" placeholder="Nome do produto">
+    <input id="preco" type="number" step="0.01" placeholder="Preço (R$)">
+    <input id="foto" placeholder="Link da foto do produto">
+    <button class="btn" onclick="adicionarProduto()">CADASTRAR PRODUTO</button>
+    <p class="small">Demonstração inicial: os dados ficam salvos neste navegador. Ainda será necessário conectar um banco de dados e proteger o acesso administrativo para uso real.</p>
+  </div>
+</section>
+
+<footer>
+  <strong>CARIOCAX FIT</strong>
+  <p>Vista sua melhor versão.</p>
+  <p>WhatsApp: (63) 98459-9797</p>
+  <p>Contato: cariocapeak@gmail.com</p>
+</footer>
+
+<script>
+const chaveProdutos = "cariocax_produtos";
+let produtos = JSON.parse(localStorage.getItem(chaveProdutos)) || [
+  {nome:"Camiseta Esportiva",preco:59.90,foto:"https://placehold.co/500x500/111/fff?text=CARIOCAX+FIT"},
+  {nome:"Regata Fitness",preco:49.90,foto:"https://placehold.co/500x500/222/fff?text=REGATA"},
+  {nome:"Short Esportivo",preco:69.90,foto:"https://placehold.co/500x500/333/fff?text=SHORT"}
+];
+let carrinho = [];
+
+function moeda(valor){
+  return valor.toLocaleString("pt-…
+                              
